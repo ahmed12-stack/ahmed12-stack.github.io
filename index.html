@@ -9,10 +9,12 @@
 <meta property="og:description" content="I build machine learning that runs on small devices, and I check whether the numbers hold up.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E6B4C'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/schibsted-grotesk-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/schibsted-grotesk-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 900; font-display: swap; src: url("fonts/schibsted-grotesk-latin-900-normal.woff2") format("woff2"); }
   :root {
     --paper: #FFFFFF;
     --ink: #172033;        /* headings and names */
@@ -184,13 +186,25 @@
   .button:hover { transform: translateY(-1px); }
 
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 0; }
+    .hero { padding: 2rem 0 2.5rem; }
     .entry::before { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .name .ch { opacity: 1; transform: none; }
   }
+
+  /* Hero: name drawn as a point cloud */
+  .hero { display: block; padding: 3.5rem 0 4rem; }
+  .hero .intro { max-width: none; }
+  .hero .intro > p, .hero .intro .actions { max-width: 44rem; }
+  .cloud-wrap { display: none; margin: 0 0 1.5rem -6px; }
+  .cloud { display: block; width: 100%; touch-action: pan-y; }
+  .js-cloud .cloud-wrap { display: block; }
+  .js-cloud .name-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Fan demo inside its project */
+  .entry .scope { margin-top: 1.25rem; max-width: var(--measure); }
 </style>
 </head>
 <body>
@@ -210,7 +224,8 @@
   <main id="top">
     <div class="hero">
     <div class="intro">
-      <h1 aria-label="Asir Ahmed"><span class="name" aria-hidden="true">Asir Ahmed</span></h1>
+      <h1 class="name-h"><span class="name">Asir Ahmed</span></h1>
+      <div class="cloud-wrap" aria-hidden="true"><canvas class="cloud"></canvas></div>
       <p class="lede">I build machine learning that runs on small devices, and I check whether the numbers hold up.</p>
       <p class="facts">Third-year B.Tech student in Electronics and Computer Science Engineering at KIIT, Bhubaneswar, graduating in 2028. Machine learning research intern at IIT Guwahati in summer 2026.</p>
       <p class="status">Looking for Summer 2027 internships in software engineering and machine learning.</p>
@@ -222,18 +237,6 @@
       </div>
     </div>
 
-    <figure class="scope" aria-label="Interactive demo of the motor fault detector">
-      <div class="scope-head">
-        <span class="scope-title">Fan vibration, live</span>
-        <button type="button" class="fan-toggle" aria-pressed="false">Stop fan</button>
-      </div>
-      <canvas width="560" height="300" aria-hidden="true"></canvas>
-      <div class="readout" aria-live="polite">
-        <span class="state" data-state="normal">Normal</span>
-        <span class="rms">RMS <b>4.7</b> m/s²</span>
-      </div>
-      <figcaption>A toy version of my fan fault detector. Move your mouse quickly over this panel to shake the fan; tap on a phone.</figcaption>
-    </figure>
     </div>
 
     <section id="experience" aria-labelledby="experience-h">
@@ -283,6 +286,18 @@
               <p>accuracy on recordings held out from training, with a weighted F1 of 0.96.
                 <span>An earlier run scored 99.1%. We threw it out: its test set had no imbalance recordings.</span></p>
             </div>
+            <figure class="scope" aria-label="Interactive demo of the motor fault detector">
+              <div class="scope-head">
+                <span class="scope-title">Fan vibration, live</span>
+                <button type="button" class="fan-toggle" aria-pressed="false">Stop fan</button>
+              </div>
+              <canvas width="560" height="300" aria-hidden="true"></canvas>
+              <div class="readout" aria-live="polite">
+                <span class="state" data-state="normal">Normal</span>
+                <span class="rms">RMS <b>4.7</b> m/s²</span>
+              </div>
+              <figcaption>A toy version of this detector, using the same thresholds. Move your mouse quickly over the panel to shake the fan; tap it on a phone.</figcaption>
+            </figure>
             <p class="tools">ESP32-S3, MPU-6050, I2C, Edge Impulse, C++</p>
           </article>
 
@@ -378,22 +393,116 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Name assembles letter by letter, once
-  const name = document.querySelector('.name');
-  if (name && !reduce) {
-    const text = name.textContent; name.textContent = '';
-    let i = 0;
-    text.split(' ').forEach((word, w) => {
-      if (w) { const gap = document.createElement('span'); gap.className = 'sp'; name.appendChild(gap); i++; }
-      const wrap = document.createElement('span'); wrap.className = 'word';
-      [...word].forEach(c => {
-        const sp = document.createElement('span');
-        sp.className = 'ch'; sp.textContent = c; sp.style.animationDelay = (i++ * 0.045) + 's';
-        wrap.appendChild(sp);
-      });
-      name.appendChild(wrap);
-    });
-  }
+
+  // Name as a point cloud: dots fly in once, scatter from the cursor, settle back
+  (async () => {
+    const wrap = document.querySelector('.cloud-wrap');
+    const cv = wrap && wrap.querySelector('canvas');
+    if (!cv || !cv.getContext) return;
+    const TEXT = 'Asir Ahmed', FONT = '"Schibsted Grotesk", system-ui, sans-serif';
+    try { await document.fonts.load(`900 120px ${FONT}`); } catch (e) {}
+    document.documentElement.classList.add('js-cloud');
+    const ctx = cv.getContext('2d');
+    const DPR = Math.min(2, window.devicePixelRatio || 1);
+    let W = 0, H = 0, pts = [], gap = 4, rad = 1.6;
+    const mouse = { x: -9999, y: -9999, active: false };
+
+    const build = () => {
+      W = wrap.clientWidth;
+      // size the name to fit the width, measured with the real font
+      const m = document.createElement('canvas').getContext('2d');
+      m.font = `900 100px ${FONT}`;
+      try { m.letterSpacing = '-3.5px'; } catch (e) {}
+      const size = Math.min(170, Math.floor(100 * (W - 16) / m.measureText(TEXT).width));
+      H = Math.round(size * 1.12);
+      cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+      cv.style.height = H + 'px';
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      // draw the name off screen and sample its pixels
+      const off = document.createElement('canvas'); off.width = W; off.height = H;
+      const o = off.getContext('2d');
+      o.font = `900 ${size}px ${FONT}`; o.textBaseline = 'alphabetic'; o.fillStyle = '#000';
+      try { o.letterSpacing = (-0.035 * size) + 'px'; } catch (e) {}
+      o.fillText(TEXT, 6, Math.round(size * 0.86));
+      const data = o.getImageData(0, 0, W, H).data;
+      gap = Math.max(3, Math.round(size / 30)); rad = gap * 0.42;
+      const old = pts; pts = [];
+      for (let y = 0; y < H; y += gap) for (let x = 0; x < W; x += gap) {
+        if (data[(y * W + x) * 4 + 3] > 140) {
+          // pseudo depth, like a depth map: varies smoothly across the letters
+          const z = 0.5 + 0.5 * Math.sin(x * 0.018 + y * 0.035) * Math.cos(x * 0.007);
+          const prev = old[pts.length];
+          pts.push({ hx: x, hy: y, z,
+            x: prev ? prev.x : Math.random() * W, y: prev ? prev.y : H / 2 + (Math.random() - 0.5) * H * 3,
+            vx: 0, vy: 0 });
+        }
+      }
+    };
+
+    const ink = (z, d) => {
+      if (d > 3) return '#0E6B4C';                       // knocked out of place: green
+      const l = 13 + (1 - z) * 22;                         // nearer dots darker
+      return `hsl(221, 38%, ${l}%)`;
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H + 0);
+      for (const p of pts) {
+        const d = Math.abs(p.x - p.hx) + Math.abs(p.y - p.hy);
+        ctx.fillStyle = ink(p.z, d);
+        const r = rad * (0.75 + 0.5 * p.z);
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.2832); ctx.fill();
+      }
+    };
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    build();
+    if (reduce) { pts.forEach(p => { p.x = p.hx; p.y = p.hy; }); draw(); }
+
+    let running = false, visible = true;
+    const R = () => Math.max(60, W / 11);
+    const step = () => {
+      let moving = 0;
+      const r = R(), r2 = r * r;
+      for (const p of pts) {
+        if (mouse.active) {
+          const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+          if (d2 < r2 && d2 > 0.01) {
+            const d = Math.sqrt(d2), f = (1 - d / r) * 2.4;
+            p.vx += dx / d * f; p.vy += dy / d * f;
+          }
+        }
+        p.vx += (p.hx - p.x) * 0.055; p.vy += (p.hy - p.y) * 0.055;
+        p.vx *= 0.82; p.vy *= 0.82;
+        p.x += p.vx; p.y += p.vy;
+        if (Math.abs(p.vx) + Math.abs(p.vy) > 0.05 || Math.abs(p.x - p.hx) + Math.abs(p.y - p.hy) > 0.3) moving++;
+      }
+      draw();
+      return moving;
+    };
+    const loop = () => {
+      if (!visible || document.hidden) { running = false; return; }
+      const moving = step();
+      if (moving === 0 && !mouse.active) { running = false; return; }   // settled: stop to save power
+      requestAnimationFrame(loop);
+    };
+    const kick = () => { if (!running && !reduce) { running = true; requestAnimationFrame(loop); } };
+
+    const setMouse = e => {
+      const b = cv.getBoundingClientRect();
+      mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top;
+      mouse.active = mouse.x > -R() && mouse.x < W + R() && mouse.y > -R() && mouse.y < H + R();
+      if (mouse.active) kick();
+    };
+    addEventListener('pointermove', setMouse, { passive: true });
+    addEventListener('pointerdown', setMouse, { passive: true });
+    document.addEventListener('pointerleave', () => { mouse.active = false; });
+    addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') { mouse.active = false; kick(); } });
+
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }).observe(cv);
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); reduce ? (pts.forEach(p => { p.x = p.hx; p.y = p.hy; }), draw()) : kick(); }, 150); });
+    if (!reduce) kick();
+  })();
 
   // Scroll progress and active section in nav
   const bar = document.querySelector('.progress');
