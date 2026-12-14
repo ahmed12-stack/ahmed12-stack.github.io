@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asir Ahmed: machine learning and software</title>
+<meta name="description" content="Asir Ahmed, B.Tech Electronics and Computer Science at KIIT (2028). ML research intern at IIT Guwahati. Looking for Summer 2027 software and ML internships.">
+<meta property="og:title" content="Asir Ahmed: machine learning and software">
+<meta property="og:description" content="I build machine learning that runs on small devices, and I check whether the numbers hold up.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E6B4C'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FFFFFF;
+    --ink: #172033;        /* headings and names */
+    --text: #3E4656;       /* body */
+    --muted: #6B7280;      /* dates, tools */
+    --rule: #E2E5EA;
+    --green: #0E6B4C;      /* circuit-board green, the one accent */
+    --green-tint: #EAF4EF;
+    --measure: 44rem;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--text);
+    font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  a { color: var(--green); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, .button:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 2px; }
+
+  .page { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Header */
+  .site-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 0; border-bottom: 1px solid var(--rule);
+    font-size: 0.95rem;
+  }
+  .site-head .mark { color: var(--ink); font-weight: 700; text-decoration: none; }
+  .site-head nav a { color: var(--text); text-decoration: none; margin-left: 1.5rem; }
+  .site-head nav a:hover { color: var(--green); }
+
+  /* Intro */
+  .intro { padding: 5.5rem 0 4rem; max-width: 52rem; }
+  .intro h1 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(3rem, 9vw, 6.25rem);
+    line-height: 0.95;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+  .intro .lede {
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    line-height: 1.4;
+    color: var(--ink);
+    max-width: 40rem;
+    text-wrap: balance;
+  }
+  .intro .facts { margin: 0 0 2rem; color: var(--text); max-width: var(--measure); }
+  .status {
+    display: inline-block; margin-bottom: 2rem;
+    padding: 0.35rem 0.75rem; border-left: 3px solid var(--green);
+    background: var(--green-tint); color: var(--ink); font-weight: 500;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
+  .button {
+    display: inline-block; padding: 0.75rem 1.25rem;
+    background: var(--ink); color: #fff; text-decoration: none;
+    font-weight: 700; border-radius: 4px;
+  }
+  .button:hover { background: var(--green); }
+  .actions a:not(.button) { font-weight: 500; }
+
+  /* Sections: name in a left column on wide screens */
+  section { border-top: 1px solid var(--rule); padding: 3.5rem 0; }
+  .grid { display: grid; grid-template-columns: 11rem 1fr; gap: 2rem; }
+  h2 { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--ink); }
+
+  .entry + .entry { margin-top: 3rem; }
+  .entry-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: baseline; }
+  h3 { text-wrap: balance; margin: 0; font-size: 1.35rem; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .when { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .where { margin: 0.15rem 0 0.75rem; color: var(--muted); }
+  .summary { margin: 0 0 0.75rem; max-width: var(--measure); color: var(--ink); }
+  ul { margin: 0; padding-left: 1.1rem; max-width: var(--measure); }
+  li { margin: 0.35rem 0; }
+  li::marker { color: var(--green); }
+  .tools { margin: 0.85rem 0 0; color: var(--muted); font-size: 0.95rem; }
+  .links { margin: 0.6rem 0 0; font-size: 0.95rem; }
+  .links a + a { margin-left: 1.25rem; }
+
+  /* The one bold element: what was measured, and what was checked */
+  .measured {
+    display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1.25rem; align-items: baseline;
+    margin: 1.25rem 0 0; padding: 1rem 1.25rem;
+    border-left: 3px solid var(--green); background: var(--green-tint);
+    max-width: var(--measure);
+  }
+  .measured .figure {
+    font-size: 2.25rem; font-weight: 900; line-height: 1; color: var(--green);
+    letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+  }
+  .measured p { margin: 0; color: var(--ink); }
+  .measured p span { display: block; color: var(--text); font-size: 0.95rem; margin-top: 0.15rem; }
+
+  .skills dl { margin: 0; display: grid; grid-template-columns: 10rem 1fr; gap: 0.6rem 1.5rem; max-width: 48rem; }
+  .skills dt { color: var(--ink); font-weight: 700; }
+  .skills dd { margin: 0; }
+
+  .contact p { margin: 0 0 0.5rem; max-width: var(--measure); }
+  .contact .big { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; color: var(--ink); margin-bottom: 1rem; }
+
+  footer { border-top: 1px solid var(--rule); padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 720px) {
+    .site-head nav { display: none; }
+    .intro { padding: 3rem 0 2.5rem; }
+    .grid { grid-template-columns: 1fr; gap: 1rem; }
+    .skills dl { grid-template-columns: 1fr; gap: 0.15rem; }
+    .skills dd { margin-bottom: 0.75rem; }
+    .measured { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .site-head nav, .actions { display: none; }
+    section { padding: 1.5rem 0; }
+  }
+
+  /* Sticky header with section highlight */
+  .site-head { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.94); backdrop-filter: saturate(1.4) blur(6px); }
+  .site-head nav a { position: relative; transition: color .2s; }
+  .site-head nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.35rem; height: 2px; background: var(--green); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+  .site-head nav a:hover::after, .site-head nav a.active::after { transform: scaleX(1); }
+  .site-head nav a.active { color: var(--ink); }
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--green); transform: scaleX(0); transform-origin: left; z-index: 20; }
+
+  /* Hero layout */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding: 4.5rem 0 4rem; }
+  .hero .intro { padding: 0; }
+  .hero .intro h1 { font-size: clamp(3rem, 6.2vw, 4.9rem); }
+
+  /* Name assembles once on load */
+  .name .ch { display: inline-block; opacity: 0; transform: translateY(0.35em); animation: rise .6s cubic-bezier(.2,.7,.2,1) forwards; }
+  .name .sp { display: inline-block; width: 0.26em; }
+  .name .word { display: inline-block; white-space: nowrap; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  /* Live vibration panel */
+  .scope { margin: 0; border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1rem 0.9rem; background: #FBFCFD; }
+  .scope-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+  .scope-title { font-weight: 700; color: var(--ink); font-size: 0.95rem; }
+  .fan-toggle { font: inherit; font-size: 0.85rem; font-weight: 500; color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 0.3rem 0.7rem; cursor: pointer; transition: border-color .2s, color .2s; }
+  .fan-toggle:hover { border-color: var(--green); color: var(--green); }
+  .fan-toggle:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .scope canvas { display: block; width: 100%; height: auto; aspect-ratio: 56 / 30; border-radius: 4px; background: #fff; border: 1px solid var(--rule); cursor: crosshair; touch-action: pan-y; }
+  .readout { display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.7rem; font-variant-numeric: tabular-nums; }
+  .state { font-weight: 900; font-size: 1.5rem; letter-spacing: -0.01em; transition: color .2s; }
+  .state[data-state="normal"] { color: var(--green); }
+  .state[data-state="fault"] { color: #B42318; }
+  .state[data-state="off"] { color: var(--muted); }
+  .rms { color: var(--text); }
+  .rms b { color: var(--ink); }
+  .scope figcaption { margin-top: 0.4rem; font-size: 0.85rem; color: var(--muted); }
+
+  /* Projects respond to hover */
+  .entry { position: relative; transition: transform .25s ease; }
+  .entry::before { content: ""; position: absolute; left: -1.25rem; top: 0.25rem; bottom: 0.25rem; width: 3px; background: var(--green); transform: scaleY(0); transform-origin: top; transition: transform .3s ease; }
+  .entry:hover::before { transform: scaleY(1); }
+  .entry h3 { transition: color .2s; }
+  .entry:hover h3 { color: var(--green); }
+  .measured { transition: background-color .25s; }
+  .entry:hover .measured { background: #DDEEE5; }
+  .button { transition: background-color .2s, transform .15s; }
+  .button:hover { transform: translateY(-1px); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 0; }
+    .entry::before { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .name .ch { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<div class="page">
+
+  <header class="site-head">
+    <a class="mark" href="#top">Asir Ahmed</a>
+    <nav aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+    <div class="intro">
+      <h1 aria-label="Asir Ahmed"><span class="name" aria-hidden="true">Asir Ahmed</span></h1>
+      <p class="lede">I build machine learning that runs on small devices, and I check whether the numbers hold up.</p>
+      <p class="facts">Third-year B.Tech student in Electronics and Computer Science Engineering at KIIT, Bhubaneswar, graduating in 2028. Machine learning research intern at IIT Guwahati in summer 2026.</p>
+      <p class="status">Looking for Summer 2027 internships in software engineering and machine learning.</p>
+      <div class="actions">
+        <a class="button" href="Asir_Ahmed_Resume.pdf" download>Download resume (PDF)</a>
+        <a href="mailto:ahmedasir579@gmail.com">ahmedasir579@gmail.com</a>
+        <a href="https://github.com/ahmed12-stack">GitHub</a>
+        <a href="https://www.linkedin.com/in/asir-ahmed-aba384297/">LinkedIn</a>
+      </div>
+    </div>
+
+    <figure class="scope" aria-label="Interactive demo of the motor fault detector">
+      <div class="scope-head">
+        <span class="scope-title">Fan vibration, live</span>
+        <button type="button" class="fan-toggle" aria-pressed="false">Stop fan</button>
+      </div>
+      <canvas width="560" height="300" aria-hidden="true"></canvas>
+      <div class="readout" aria-live="polite">
+        <span class="state" data-state="normal">Normal</span>
+        <span class="rms">RMS <b>4.7</b> m/s²</span>
+      </div>
+      <figcaption>A toy version of my fan fault detector. Move your mouse quickly over this panel to shake the fan; tap on a phone.</figcaption>
+    </figure>
+    </div>
+
+    <section id="experience" aria-labelledby="experience-h">
+      <div class="grid">
+        <h2 id="experience-h">Experience</h2>
+        <div>
+          <article class="entry">
+            <div class="entry-head">
+              <h3>Research Intern, Machine Learning</h3>
+              <span class="when">Summer 2026</span>
+            </div>
+            <p class="where">IIT Guwahati, Mehta Family School of Data Science and AI. Supervisor: Prof. Ayon Borthakur</p>
+            <p class="summary">Built CSAMemory, a memory module for a system that picks camera settings so a vision model sees better. It reuses past decisions instead of starting fresh on every scene.</p>
+            <ul>
+              <li>Implemented and compared five memory strategies in Python, from exact-match lookup to FAISS nearest-neighbour search.</li>
+              <li>Showed that the offline test undercounts the benefit, because every confidence score was precomputed.</li>
+              <li>Wrote the formal research report and presented the work to the lab.</li>
+            </ul>
+            <div class="measured">
+              <span class="figure">Caught</span>
+              <p>A genetic algorithm's fitness score kept rising while real accuracy on CIFAR-10 did not.
+                <span>I added an accuracy gate that keeps a memory update only if accuracy holds. Best strategy: 51.62% against a 51.08% no-memory baseline.</span></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-h">
+      <div class="grid">
+        <h2 id="projects-h">Projects</h2>
+        <div>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3>Motor fault detector</h3>
+              <span class="when">Oct 2026</span>
+            </div>
+            <p class="where">Team of 4, KIIT Microprocessor and Embedded Systems course</p>
+            <p class="summary">A fan monitor that hears faults in vibration. An ESP32-S3 samples an accelerometer 400 times a second and a small neural network on the chip labels the fan off, normal, imbalanced or blocked.</p>
+            <ul>
+              <li>Trained an int8 network on frequency features of 1-second windows in Edge Impulse.</li>
+              <li>It runs in about 1 ms on the microcontroller, using 16.4 kB of flash and 1.5 kB of RAM.</li>
+            </ul>
+            <div class="measured">
+              <span class="figure" data-count="92.79" data-suffix="%">92.79%</span>
+              <p>accuracy on recordings held out from training, with a weighted F1 of 0.96.
+                <span>An earlier run scored 99.1%. We threw it out: its test set had no imbalance recordings.</span></p>
+            </div>
+            <p class="tools">ESP32-S3, MPU-6050, I2C, Edge Impulse, C++</p>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3>CARA driver companion</h3>
+              <span class="when">Aug to Nov 2026</span>
+            </div>
+            <p class="where">Team lead of 4, KIIT Electronic Product Development course</p>
+            <p class="summary">An offline device that reads road signs and speaks alerts to the driver. Nothing leaves the car: no internet, no screen.</p>
+            <ul>
+              <li>Built the computer vision pipeline: a traffic-sign CNN trained from scratch, running on a Raspberry Pi 3B+, with a 3-of-5 frame vote to cut false alerts.</li>
+              <li>Ran a 0.5B-parameter language model (Qwen2.5, 4-bit, llama.cpp) on the Pi to write a one-line remark after each drive.</li>
+              <li>Connected an Android app over Bluetooth so phone notifications are read aloud.</li>
+              <li>Wrote 30 testable requirements, each with a matching test case.</li>
+            </ul>
+            <p class="tools">Python, TensorFlow Lite, llama.cpp, Raspberry Pi, Android</p>
+            <p class="links"><a href="https://ahmed12-stack.github.io/driver-companion_EPD/">Product site</a><a href="https://github.com/ahmed12-stack/driver-companion_EPD">Code on GitHub</a></p>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3>Semantic cache for LLM apps</h3>
+              <span class="when">Nov 2026 to now</span>
+            </div>
+            <p class="where">Solo project, in progress</p>
+            <p class="summary">Reuses a stored LLM answer when a new question means the same thing as an old one, so the app makes fewer model calls.</p>
+            <ul>
+              <li>Wrote a confidence gate: a 0.70 similarity cutoff, a margin over the second-best match and a key-word check.</li>
+              <li>Now measuring how often the gate is right on the Quora Question Pairs dataset.</li>
+            </ul>
+            <p class="tools">Python, sentence embeddings</p>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3>Webcam 3D room scanner</h3>
+              <span class="when">Aug 2026</span>
+            </div>
+            <p class="where">Solo project</p>
+            <p class="summary">A web app that turns webcam video into a 3D point cloud of a room, using a deep learning depth model.</p>
+            <ul>
+              <li>Served Depth Anything V2 from a FastAPI backend and streamed results over WebSocket to a three.js viewer.</li>
+            </ul>
+            <p class="tools">Python, FastAPI, Depth Anything V2, three.js, WebSocket</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="skills" aria-labelledby="skills-h">
+      <div class="grid">
+        <h2 id="skills-h">Skills</h2>
+        <dl>
+          <dt>Languages</dt><dd>Python, C, C++, Java, JavaScript, HTML and CSS</dd>
+          <dt>Machine learning</dt><dd>TensorFlow, TensorFlow Lite, CNNs, FAISS, sentence embeddings, depth estimation, on-device LLMs with llama.cpp, Edge Impulse</dd>
+          <dt>Software and tools</dt><dd>FastAPI, WebSocket, three.js, Git, Linux, Raspberry Pi, ESP32, LaTeX</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="education-h">
+      <div class="grid">
+        <h2 id="education-h">Education</h2>
+        <div>
+          <div class="entry-head">
+            <h3>Kalinga Institute of Industrial Technology</h3>
+            <span class="when">2024 to 2028</span>
+          </div>
+          <p class="where">B.Tech, Electronics and Computer Science Engineering. CGPA 7.9 out of 10</p>
+          <p class="summary">Coursework includes data structures, algorithms, object-oriented programming, databases, computational intelligence, computer vision, and microprocessors and embedded systems.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-h">
+      <div class="grid">
+        <h2 id="contact-h">Contact</h2>
+        <div>
+          <p class="big"><a href="mailto:ahmedasir579@gmail.com">ahmedasir579@gmail.com</a></p>
+          <p>Hiring for a Summer 2027 software or ML intern? Email me and I'll reply within a day.</p>
+          <p class="links"><a href="https://www.linkedin.com/in/asir-ahmed-aba384297/">LinkedIn</a><a href="https://github.com/ahmed12-stack">GitHub</a><a href="Asir_Ahmed_Resume.pdf" download>Resume (PDF)</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Asir Ahmed, Bhubaneswar and Assam, India. Last updated December 2026.</footer>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Name assembles letter by letter, once
+  const name = document.querySelector('.name');
+  if (name && !reduce) {
+    const text = name.textContent; name.textContent = '';
+    let i = 0;
+    text.split(' ').forEach((word, w) => {
+      if (w) { const gap = document.createElement('span'); gap.className = 'sp'; name.appendChild(gap); i++; }
+      const wrap = document.createElement('span'); wrap.className = 'word';
+      [...word].forEach(c => {
+        const sp = document.createElement('span');
+        sp.className = 'ch'; sp.textContent = c; sp.style.animationDelay = (i++ * 0.045) + 's';
+        wrap.appendChild(sp);
+      });
+      name.appendChild(wrap);
+    });
+  }
+
+  // Scroll progress and active section in nav
+  const bar = document.querySelector('.progress');
+  const links = [...document.querySelectorAll('.site-head nav a')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+  const onScroll = () => {
+    const h = document.documentElement;
+    const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    bar.style.transform = `scaleX(${p})`;
+    let cur = -1;
+    sections.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top < 140) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('active', i === cur));
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Results count up when they come into view
+  const counters = document.querySelectorAll('[data-count]');
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const el = e.target, end = parseFloat(el.dataset.count), suf = el.dataset.suffix || '';
+    const dec = (el.dataset.count.split('.')[1] || '').length;
+    if (reduce) return;
+    const t0 = performance.now(), dur = 1100;
+    const step = t => {
+      const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+      el.textContent = (end * ease).toFixed(dec) + suf;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  counters.forEach(c => io.observe(c));
+
+  // Live vibration demo: a toy version of the fan fault detector
+  const fig = document.querySelector('.scope');
+  if (!fig) return;
+  const cv = fig.querySelector('canvas'), ctx = cv.getContext('2d');
+  const stateEl = fig.querySelector('.state'), rmsEl = fig.querySelector('.rms b');
+  const btn = fig.querySelector('.fan-toggle');
+  const DPR = Math.min(2, devicePixelRatio || 1);
+  let W = 0, H = 0;
+  const fit = () => {
+    const r = cv.getBoundingClientRect();
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  };
+  fit(); addEventListener('resize', fit);
+
+  const N = 220;                       // samples on screen
+  const axes = [[], [], []];           // x, y, z traces
+  const colors = ['#0E6B4C', '#5B8FB9', '#B8C2CC'];
+  let running = true, shake = 0, t = 0, lastX = null, lastY = null, rmsSmooth = 4.7;
+
+  btn.addEventListener('click', () => {
+    running = !running;
+    btn.textContent = running ? 'Stop fan' : 'Start fan';
+    btn.setAttribute('aria-pressed', String(!running));
+  });
+  cv.addEventListener('pointermove', e => {
+    if (lastX !== null) shake = Math.min(1, shake + Math.hypot(e.clientX - lastX, e.clientY - lastY) / 140);
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  cv.addEventListener('pointerleave', () => { lastX = lastY = null; });
+  cv.addEventListener('pointerdown', () => { shake = 1; });
+
+  const sample = () => {
+    t += 1;
+    const w = 2 * Math.PI / 18;               // fan rotation, about 12 cycles across the panel
+    const base = running ? 5.1 : 0.45;        // m/s², same levels as the real detector
+    const extra = shake * 9;                  // shaking pushes it into fault
+    const amp = base + extra;
+    const imp = (shake > 0.35 && Math.random() < 0.08) ? (Math.random() - 0.5) * 2 * amp : 0; // rubbing impacts
+    const n = () => (Math.random() - 0.5) * (running ? 1.2 : 0.7);
+    const v = [
+      (running ? amp * Math.sin(w * t) : 0) + imp + n(),
+      (running ? 0.7 * amp * Math.sin(w * t + 1.2) + 0.25 * amp * Math.sin(2 * w * t) : 0) + 0.6 * imp + n(),
+      (running ? 0.3 * amp * Math.sin(w * t + 2.1) : 0) + n() * 0.8
+    ];
+    v.forEach((x, i) => { axes[i].push(x); if (axes[i].length > N) axes[i].shift(); });
+    shake *= 0.965;
+    const rms = Math.sqrt(axes.reduce((a, ax) => a + ax.slice(-60).reduce((s, x) => s + x * x, 0) / Math.max(1, ax.slice(-60).length), 0));   // combined RMS of the three axes, as in the firmware
+    rmsSmooth += (rms - rmsSmooth) * 0.08;
+  };
+
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    // grid, like a scope
+    ctx.strokeStyle = '#EEF1F4'; ctx.lineWidth = 1;
+    for (let x = 0; x <= W; x += W / 10) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y <= H; y += H / 6) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    // fault limit lines at ±6 m/s²
+    const scale = (H / 2) / 16;
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = '#E4B4AE';
+    [-6, 6].forEach(l => { ctx.beginPath(); ctx.moveTo(0, H / 2 - l * scale); ctx.lineTo(W, H / 2 - l * scale); ctx.stroke(); });
+    ctx.setLineDash([]);
+    // traces, back to front
+    for (let i = 2; i >= 0; i--) {
+      const ax = axes[i]; if (ax.length < 2) continue;
+      ctx.strokeStyle = colors[i]; ctx.lineWidth = i === 0 ? 2 : 1.4; ctx.beginPath();
+      ax.forEach((x, k) => {
+        const px = (k / (N - 1)) * W, py = H / 2 - Math.max(-15.5, Math.min(15.5, x)) * scale;
+        k ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      });
+      ctx.stroke();
+    }
+    ctx.font = '11px "Schibsted Grotesk", sans-serif';
+    const lw = ctx.measureText('fault limit').width, ly = H / 2 - 6 * scale;
+    ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(W - lw - 12, ly - 15, lw + 8, 14);
+    ctx.fillStyle = '#9A5A52'; ctx.fillText('fault limit', W - lw - 8, ly - 4);
+    // readout, with the detector's thresholds: off below 1, fault above 6
+    const st = rmsSmooth < 1 ? 'off' : rmsSmooth > 6 ? 'fault' : 'normal';
+    if (stateEl.dataset.state !== st) {
+      stateEl.dataset.state = st;
+      stateEl.textContent = st === 'off' ? 'Off' : st === 'fault' ? 'Fault' : 'Normal';
+    }
+    rmsEl.textContent = rmsSmooth.toFixed(1);
+  };
+
+  for (let i = 0; i < N; i++) sample();
+  draw();
+  if (reduce) return;                  // static trace for reduced motion
+
+  let visible = true;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cv);
+  const loop = () => {
+    if (visible && !document.hidden) { sample(); sample(); draw(); }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
