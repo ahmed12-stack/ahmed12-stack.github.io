@@ -170,6 +170,27 @@ dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:1
 
           <article class="entry">
             <div class="entry-head">
+              <h3>OpsLedger support agent</h3>
+              <span class="when">Dec 2026</span>
+            </div>
+            <p class="where">Solo take-home project</p>
+            <p class="summary">A customer support agent that answers from policy documents, takes real actions on a demo database, and never refunds the same order twice.</p>
+            <ul>
+              <li>The model reads messages, picks a tool and writes the reply. Plain code works out every date, fee and amount, and a person approves each refund.</li>
+              <li>Blocks double refunds three ways: one approval can win, one live refund per order, and the same payment key on every retry.</li>
+              <li>Checks each reply and blocks numbers or policy citations that the evidence doesn't support.</li>
+            </ul>
+            <div class="measured">
+              <span class="figure">11 of 15</span>
+              <p>test cases passed on the first full run with a real model.
+                <span>I traced two of the failures to their causes and wrote them up. After the fixes, 11 of the 12 cases I could measure passed, before the free daily limit cut the run short.</span></p>
+            </div>
+            <p class="tools">Python, FastAPI, SQLite, Groq, BM25 search</p>
+            <p class="links"><a href="https://opsledger-rtrk.onrender.com">Live app (first load takes about a minute)</a><a href="https://github.com/ahmed12-stack/opsledger">Code on GitHub</a></p>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
               <h3>Semantic cache for LLM apps</h3>
               <span class="when">Nov 2026 to now</span>
             </div>
